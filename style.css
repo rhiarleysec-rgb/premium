@@ -1,0 +1,276 @@
+
+:root {
+  --bg: #0b1020;
+  --card: rgba(18, 25, 40, 0.8);
+  --text: #f5f7fa;
+  --secondary: #9aa4b2;
+  --accent: #5da8ff;
+  --border: rgba(255,255,255,0.08);
+}
+
+body.light-mode {
+  --bg: #f5f7fb;
+  --card: rgba(255,255,255,0.85);
+  --text: #111827;
+  --secondary: #4b5563;
+  --accent: #2563eb;
+  --border: rgba(0,0,0,0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition: 0.3s ease;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)),
+    url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop')
+    center/cover no-repeat;
+}
+
+body.light-mode .background {
+  background:
+    linear-gradient(rgba(255,255,255,0.78), rgba(255,255,255,0.84)),
+    url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop')
+    center/cover no-repeat;
+}
+
+.hero {
+  min-height: 100vh;
+  padding: 30px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-right a {
+  color: var(--text);
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+#theme-toggle {
+  border: none;
+  background: var(--card);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+}
+
+.hero-content {
+  max-width: 900px;
+  margin: 120px auto 0;
+  text-align: center;
+  animation: fadeUp 1s ease;
+}
+
+.avatar {
+  margin-bottom: 25px;
+}
+
+.avatar img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255,255,255,0.1);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+h1 {
+  font-size: 4.5rem;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: var(--accent);
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+}
+
+.description {
+  max-width: 750px;
+  margin: auto;
+  line-height: 1.9;
+  color: var(--secondary);
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 15px 26px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: white;
+}
+
+.secondary-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 100px 30px;
+}
+
+.section-header {
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+}
+
+.skills-grid,
+.projects-grid,
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 30px;
+  transition: 0.3s ease;
+}
+
+.skill-card {
+  text-align: center;
+  font-weight: 600;
+}
+
+.project-card h3,
+.timeline-item h3 {
+  margin-bottom: 15px;
+}
+
+.project-card p,
+.timeline-item p,
+.contact-card p {
+  color: var(--secondary);
+  line-height: 1.8;
+}
+
+.project-card a {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.timeline {
+  display: grid;
+  gap: 25px;
+}
+
+.timeline-item span {
+  display: block;
+  margin-bottom: 15px;
+  color: var(--accent);
+}
+
+.github-card {
+  text-align: center;
+}
+
+.github-card img {
+  max-width: 100%;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--secondary);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 768px) {
+
+  .nav-right a {
+    display: none;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .section {
+    padding: 80px 20px;
+  }
+
+}
